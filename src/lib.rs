@@ -72,12 +72,18 @@
 //! - [`server`]: MCP server implementation with builder pattern
 //! - [`tools`]: Tool trait and registry for managing tools
 //! - [`transport`]: Stdio transport for JSON-RPC communication
+//! - [`dsl`]: DSL response formatting utilities
 
+pub mod dsl;
 pub mod protocol;
 pub mod server;
 pub mod tools;
 pub mod transport;
 
+pub use dsl::{
+    DslBuilder, DslResponse, DslSection, ErrorResponse, FileInfo, FilesResponse, MatchInfo,
+    MatchesResponse, MetaResponse, Priority, SymbolInfo, SymbolsResponse,
+};
 pub use protocol::{JsonRpcError, JsonRpcRequest, JsonRpcResponse};
 pub use server::{McpServer, McpServerBuilder};
 pub use tools::{Tool, ToolInfo, ToolRegistry};
